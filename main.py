@@ -43,6 +43,9 @@ def check(line: str) -> None:
         raise ValueError(f"entry is {len(line)} chars, gate is 1..{MAX_CHARS}")
     if not line.strip():
         raise ValueError("entry must not be only whitespace")
+    # The brief bans links and lists; keep the artifact a bare line.
+    if "http://" in line or "https://" in line or "www." in line:
+        raise ValueError("entry must not contain a link")
     # On-subject anchors: the denial and the relationship twist.
     for anchor in ("didn't vanish", "when it rains", "guilty secret"):
         if anchor not in line:
